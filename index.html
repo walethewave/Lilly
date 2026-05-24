@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ruth Chiwendu Joseph | Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #07090f;
+    --bg2: #0d1117;
+    --bg3: #111827;
+    --card: #141b2d;
+    --card2: #1a2235;
+    --teal: #00d4aa;
+    --teal-dim: rgba(0,212,170,0.12);
+    --teal-border: rgba(0,212,170,0.25);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.12);
+    --text: #e2e8f0;
+    --muted: #8892a4;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.1);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --max: 1120px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--teal); color: #07090f; }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 4px; }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.25rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background var(--transition), border-bottom var(--transition), backdrop-filter var(--transition);
+  }
+  nav.scrolled {
+    background: rgba(7,9,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color var(--transition);
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: #07090f;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+    text-decoration: none;
+    transition: opacity var(--transition), transform var(--transition);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 22px; height: 1.5px; background: var(--text); border-radius: 2px; display: block; transition: var(--transition); }
+
+  /* ── Container ── */
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+
+  /* ── Section ── */
+  section { padding: 7rem 0; }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    color: var(--teal);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+  }
+  .section-tag::before { content: ''; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; display: inline-block; }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  .section-title span { color: var(--teal); }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 540px;
+    line-height: 1.75;
+  }
+
+  /* ── Hero ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,170,0.08) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%);
+    bottom: 50px; left: -80px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid var(--teal-border);
+    background: var(--teal-dim);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.75rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; background: var(--teal); border-radius: 50%; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.2)} }
+  .hero-badge span { color: var(--teal); font-size: 0.78rem; font-weight: 600; font-family: var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    opacity: 0; animation: fadeUp 0.7s ease 0.25s forwards;
+  }
+  .hero-name .accent { color: var(--teal); display: block; }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 500;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s ease 0.4s forwards;
+  }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s ease 0.7s forwards;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #07090f;
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: opacity var(--transition), transform var(--transition);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    opacity: 0; animation: fadeUp 0.7s ease 0.85s forwards;
+  }
+  .hero-stat-val {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+  .hero-stat-val span { color: var(--teal); }
+  .hero-stat-label { color: var(--muted); font-size: 0.8rem; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Photo Panel */
+  .hero-photo-wrap {
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; animation: fadeRight 0.9s ease 0.4s forwards;
+  }
+
+  .hero-photo-ring {
+    position: relative;
+    width: 340px; height: 340px;
+  }
+  .hero-photo-ring::before {
+    content: '';
+    position: absolute; inset: -12px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--teal), transparent 60%, var(--amber)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    animation: spin 8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-photo-inner {
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-photo-inner img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .photo-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.75rem;
+    width: 100%; height: 100%;
+  }
+
+  .photo-placeholder svg { opacity: 0.25; }
+  .photo-placeholder p { color: var(--muted); font-size: 0.8rem; text-align: center; padding: 0 1rem; }
+
+  .photo-upload-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    background: var(--teal);
+    color: #07090f;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Floating chips */
+  .hero-chip {
+    position: absolute;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    display: flex; align-items: center; gap: 0.4rem;
+    white-space: nowrap;
+    animation: float 3s ease-in-out infinite;
+  }
+  .hero-chip .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .hero-chip:nth-child(3) { top: 20px; right: -30px; animation-delay: 0s; }
+  .hero-chip:nth-child(4) { bottom: 20px; left: -40px; animation-delay: 1s; }
+  .hero-chip:nth-child(5) { top: 50%; left: -60px; animation-delay: 2s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeRight { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+
+  /* ── About ── */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: center; }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-facts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-top: 2rem;
+  }
+  .about-fact {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .fact-icon {
+    width: 28px; height: 28px; min-width: 28px;
+    background: var(--teal-dim);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fact-icon svg { width: 14px; height: 14px; stroke: var(--teal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fact-label { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .fact-value { color: var(--text); font-size: 0.875rem; font-weight: 500; margin-top: 0.15rem; }
+
+  .about-right {
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+
+  .about-metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex; align-items: center; gap: 1.25rem;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .about-metric:hover { border-color: var(--teal-border); transform: translateX(4px); }
+  .metric-icon {
+    width: 48px; height: 48px; min-width: 48px;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .metric-icon svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .metric-num { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; color: #fff; line-height: 1; }
+  .metric-num span { color: var(--teal); }
+  .metric-desc { color: var(--muted); font-size: 0.8rem; margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── Skills ── */
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; }
+
+  .skill-category {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: border-color var(--transition);
+  }
+  .skill-category:hover { border-color: var(--teal-border); }
+  .skill-category-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-category-title::before { content: ''; width: 20px; height: 2px; background: var(--teal); border-radius: 2px; display: block; }
+
+  .skill-item { margin-bottom: 1.25rem; }
+  .skill-item:last-child { margin-bottom: 0; }
+  .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .skill-name { font-size: 0.875rem; font-weight: 500; color: var(--text); }
+  .skill-pct { font-size: 0.8rem; font-weight: 700; color: var(--teal); font-family: var(--font-display); }
+  .skill-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--teal), var(--amber)); width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+
+  .tool-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .tool-chip {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .tool-chip:hover { border-color: var(--teal-border); color: var(--teal); }
+
+  /* ── Projects ── */
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex; flex-direction: column;
+    transition: border-color var(--transition), transform var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+  }
+  .project-card:hover { border-color: var(--teal-border); transform: translateY(-4px); }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-tool {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    color: var(--teal);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+    width: fit-content;
+  }
+
+  .project-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; flex: 1; }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+  .project-tag {
+    background: var(--bg3);
+    color: var(--muted);
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .project-link {
+    margin-top: 1.5rem;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: var(--font-display);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: gap var(--transition);
+  }
+  .project-link:hover { gap: 0.7rem; }
+  .project-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+  .projects-note {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.75rem;
+    background: var(--amber-dim);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  .projects-note strong { color: var(--amber); }
+
+  /* ── Timeline (Education + Experience) ── */
+  #education { background: var(--bg); }
+  #experience { background: var(--bg2); }
+
+  .timeline { position: relative; margin-top: 4rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+
+  .timeline-item {
+    padding-left: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -5px; top: 6px;
+    width: 11px; height: 11px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(0,212,170,0.12);
+  }
+
+  .timeline-period {
+    display: inline-flex;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    color: var(--teal);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-sub {
+    color: var(--amber);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .timeline-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
+  .timeline-bullets { list-style: none; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .timeline-bullets li { color: var(--muted); font-size: 0.875rem; padding-left: 1.2rem; position: relative; }
+  .timeline-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 0.8rem; }
+
+  /* ── Contact ── */
+  #contact { background: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 5rem; align-items: start; margin-top: 4rem; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 1.25rem;
+    transition: border-color var(--transition);
+  }
+  .contact-item:hover { border-color: var(--teal-border); }
+  .contact-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: var(--teal-dim); border: 1px solid var(--teal-border);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-icon svg { width: 18px; height: 18px; stroke: var(--teal); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-label { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+  .contact-val { color: var(--text); font-size: 0.9rem; font-weight: 500; word-break: break-word; }
+
+  /* Contact form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+  .form-group input, .form-group textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 0.8rem 1rem;
+    outline: none;
+    transition: border-color var(--transition);
+    width: 100%;
+    resize: none;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); opacity: 0.6; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--teal); }
+  .form-group textarea { min-height: 120px; }
+
+  .form-btn {
+    background: var(--teal);
+    color: #07090f;
+    padding: 0.85rem 2rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: opacity var(--transition), transform var(--transition);
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .form-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0;
+  }
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--teal); }
+  .footer-copy { color: var(--muted); font-size: 0.82rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    color: var(--muted); font-size: 0.82rem; text-decoration: none;
+    transition: color var(--transition);
+  }
+  .footer-links a:hover { color: var(--teal); }
+
+  /* ── Scroll reveal ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in-view { opacity: 1; transform: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-photo-wrap { order: -1; }
+    .hero-photo-ring { width: 260px; height: 260px; }
+    .hero-photo-inner { width: 260px; height: 260px; }
+    .hero-chip:nth-child(3) { right: -10px; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    nav.open .nav-links {
+      display: flex; flex-direction: column; gap: 1.5rem;
+      position: fixed; inset: 0;
+      background: var(--bg);
+      align-items: center; justify-content: center;
+      z-index: 999;
+    }
+    nav.open .nav-links a { font-size: 1.25rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-facts { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+    .hero-photo-wrap { display: none; }
+    section { padding: 5rem 0; }
+    .footer-inner { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">RCJ.</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="Ruth_Chiwendu_Joseph_CV.pdf" download class="nav-cta">Download CV</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Left -->
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Open to Opportunities</span>
+        </div>
+
+        <h1 class="hero-name">
+          Ruth Chiwendu
+          <span class="accent">Joseph</span>
+        </h1>
+
+        <p class="hero-title">Data &amp; Research Analyst</p>
+
+        <p class="hero-desc">
+          Detail-oriented data analyst passionate about transforming raw data into
+          actionable insights. Skilled in Excel, SQL, and Power BI — building dashboards
+          and reports that drive smarter decisions.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">
+            View Projects
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#contact" class="btn-outline">Get in Touch</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-val"><span id="cnt-tools">0</span>+</div>
+            <div class="hero-stat-label">Data Tools</div>
+          </div>
+          <div>
+            <div class="hero-stat-val"><span id="cnt-projects">0</span></div>
+            <div class="hero-stat-label">Projects</div>
+          </div>
+          <div>
+            <div class="hero-stat-val"><span id="cnt-years">0</span></div>
+            <div class="hero-stat-label">Years Studying</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo -->
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-ring">
+          <div class="hero-photo-inner" id="photoTarget">
+            <!-- Replace src with your photo URL or keep placeholder -->
+            <div class="photo-placeholder">
+              <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <p>Your photo goes here</p>
+            </div>
+            <div class="photo-upload-hint">Add Photo</div>
+          </div>
+          <div class="hero-chip">
+            <span class="chip-dot"></span>
+            Excel &amp; Power BI
+          </div>
+          <div class="hero-chip">
+            <span class="chip-dot"></span>
+            SQL Analyst
+          </div>
+          <div class="hero-chip">
+            <span class="chip-dot"></span>
+            Data Storyteller
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-tag">About Me</div>
+        <h2 class="section-title">Turning Numbers Into <span>Stories</span></h2>
+        <p>
+          Hi, I'm Ruth — a <strong>data analyst in training</strong> with a strong eye for detail and a genuine love for working with data. Currently finishing my Bachelor's degree in Early Childhood Education at Lagos State University, I've been building technical skills in Excel, SQL, and Power BI to pivot into the data and research space.
+        </p>
+        <p>
+          My background in education has sharpened my ability to <strong>communicate complex ideas simply</strong> — a skill that's invaluable in data storytelling. From tracking inventory records at Perfect Paint Limited to building dashboards and running queries, I'm constantly bridging the gap between raw data and real decisions.
+        </p>
+        <p>
+          I'm actively seeking a <strong>Data &amp; Research Analyst role</strong> where I can contribute, learn, and grow. I bring curiosity, organisation, and an eagerness to deliver work that makes a difference.
+        </p>
+
+        <div class="about-facts">
+          <div class="about-fact">
+            <div class="fact-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="fact-label">Location</div>
+              <div class="fact-value">Lagos, Nigeria</div>
+            </div>
+          </div>
+          <div class="about-fact">
+            <div class="fact-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="fact-label">Status</div>
+              <div class="fact-value">Open to Work</div>
+            </div>
+          </div>
+          <div class="about-fact">
+            <div class="fact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="fact-label">Phone</div>
+              <div class="fact-value">09055617991</div>
+            </div>
+          </div>
+          <div class="about-fact">
+            <div class="fact-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="fact-label">Email</div>
+              <div class="fact-value">jchiwendu472@gmail.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right reveal">
+        <div class="about-metric">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <div class="metric-num"><span id="cnt-excel">0</span>%</div>
+            <div class="metric-desc">Excel Proficiency</div>
+          </div>
+        </div>
+        <div class="about-metric">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div>
+            <div class="metric-num"><span id="cnt-sql">0</span>%</div>
+            <div class="metric-desc">SQL Query Skills</div>
+          </div>
+        </div>
+        <div class="about-metric">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <div class="metric-num"><span id="cnt-pbi">0</span>%</div>
+            <div class="metric-desc">Power BI Dashboards</div>
+          </div>
+        </div>
+        <div class="about-metric">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div>
+            <div class="metric-num"><span id="cnt-stat">0</span>%</div>
+            <div class="metric-desc">Statistics Understanding</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <div class="section-tag">Skills &amp; Tools</div>
+      <h2 class="section-title">My Technical <span>Arsenal</span></h2>
+      <p class="section-sub" style="margin:0 auto;">The tools and technologies I use to extract, analyse, and visualise data.</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-category reveal">
+        <div class="skill-category-title">Data Analysis</div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Microsoft Excel</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">SQL (Data Filtering &amp; Queries)</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Power BI</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Data Cleaning &amp; Organisation</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Statistical Analysis</span><span class="skill-pct">72%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-category-title">Excel Deep Dive</div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Pivot Tables &amp; Charts</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Formulas (VLOOKUP, IF, SUMIF)</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Data Validation</span><span class="skill-pct">78%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Conditional Formatting</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-category-title">Professional Skills</div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Communication &amp; Reporting</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Task &amp; Time Management</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Research &amp; Documentation</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Team Collaboration</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-category-title">Tools &amp; Platforms</div>
+        <p style="color:var(--muted); font-size:0.875rem; margin-bottom:1.25rem; line-height:1.7;">Technologies I work with regularly to organise, query, and visualise data.</p>
+        <div class="tool-chips">
+          <span class="tool-chip">Microsoft Excel</span>
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">SQL</span>
+          <span class="tool-chip">Google Sheets</span>
+          <span class="tool-chip">GitHub</span>
+          <span class="tool-chip">Power Query</span>
+          <span class="tool-chip">DAX</span>
+          <span class="tool-chip">MS Word</span>
+          <span class="tool-chip">PowerPoint</span>
+          <span class="tool-chip">Canva</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:620px; margin:0 auto;">
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <p class="section-sub" style="margin:0 auto;">Real-world data problems solved with Excel, SQL, and Power BI.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-num">01</div>
+        <div class="project-tool">Excel</div>
+        <div class="project-title">Inventory Management Dashboard</div>
+        <p class="project-desc">
+          Designed an Excel dashboard to track stock levels, flag low-inventory items, and monitor reorder points. Used pivot tables, conditional formatting, and charts to surface actionable stock insights for daily operations reporting.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Pivot Tables</span>
+          <span class="project-tag">Charts</span>
+          <span class="project-tag">Conditional Formatting</span>
+          <span class="project-tag">Data Validation</span>
+        </div>
+        <a href="#contact" class="project-link">
+          View Project
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">02</div>
+        <div class="project-tool">SQL</div>
+        <div class="project-title">Sales Data Exploration &amp; Filtering</div>
+        <p class="project-desc">
+          Queried a retail sales dataset using SQL to identify top-performing products, peak sales periods, and underperforming categories. Applied filtering, grouping, and aggregation to extract meaningful business insights from raw transactional data.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">SELECT / WHERE</span>
+          <span class="project-tag">GROUP BY</span>
+          <span class="project-tag">JOINS</span>
+          <span class="project-tag">Aggregation</span>
+        </div>
+        <a href="#contact" class="project-link">
+          View Project
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">03</div>
+        <div class="project-tool">Power BI</div>
+        <div class="project-title">Business Performance Report Dashboard</div>
+        <p class="project-desc">
+          Built an interactive Power BI dashboard visualising key business KPIs — revenue trends, departmental performance, and monthly comparisons. Created calculated measures using DAX and designed a clean, executive-ready report layout.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">DAX Measures</span>
+          <span class="project-tag">KPI Cards</span>
+          <span class="project-tag">Slicers</span>
+          <span class="project-tag">Power Query</span>
+        </div>
+        <a href="#contact" class="project-link">
+          View Project
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="projects-note reveal">
+      <strong>Note:</strong> More detailed project files with datasets, methodology, and full write-ups will be added. Each project will link to GitHub or a live report. If you'd like to see the files now, reach out via the contact section.
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div style="max-width: 640px;" class="reveal">
+      <div class="section-tag">Education</div>
+      <h2 class="section-title">Academic <span>Background</span></h2>
+    </div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2021 – 2025</div>
+        <div class="timeline-title">Lagos State University</div>
+        <div class="timeline-sub">B.Ed / B.Sc — Early Childhood Education</div>
+        <p class="timeline-desc">
+          Four-year undergraduate programme developing strong analytical, research, and communication skills. Coursework encompassed developmental research, data collection methodologies, and educational statistics — skills directly transferable to data analysis.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2013 – 2019</div>
+        <div class="timeline-title">Treasure Model College, Lagos</div>
+        <div class="timeline-sub">Senior School Certificate Examination (SSCE)</div>
+        <p class="timeline-desc">
+          Completed secondary education with a strong performance across core subjects including Mathematics and English Language.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2007 – 2013</div>
+        <div class="timeline-title">Toley Private School</div>
+        <div class="timeline-sub">First School Leaving Certificate</div>
+        <p class="timeline-desc">
+          Completed primary education with a solid foundation in numeracy, literacy, and critical thinking.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div style="max-width: 640px;" class="reveal">
+      <div class="section-tag">Experience</div>
+      <h2 class="section-title">Work <span>History</span></h2>
+    </div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Lagos, Nigeria</div>
+        <div class="timeline-title">Stockkeeper — Perfect Paint Limited</div>
+        <div class="timeline-sub">Inventory &amp; Data Management</div>
+        <p class="timeline-desc">
+          Managed day-to-day inventory operations, maintaining accurate records and supporting data-driven stock decisions.
+        </p>
+        <ul class="timeline-bullets">
+          <li>Tracked stock levels and proactively identified items running low or fully exhausted</li>
+          <li>Maintained detailed inventory records and monitored production supply needs</li>
+          <li>Generated stock update reports to support daily operational decisions</li>
+          <li>Coordinated with production teams to align inventory data with operational schedules</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:580px; margin:0 auto;">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Let's <span>Connect</span></h2>
+      <p class="section-sub" style="margin:0 auto;">Open to data analyst roles, collaborations, and opportunities. Reach out — I'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">jchiwendu472@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">09055617991</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-val">28 Banana Layout Estate, Isheri Oshun, Lagos</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-val">github.com/ruthchiwendu</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Jane"/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Smith"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@company.com"/>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Data Analyst Opportunity"/>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me about the role or project..."></textarea>
+        </div>
+        <button class="form-btn" onclick="handleFormSubmit()">Send Message ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">RCJ.</div>
+      <p class="footer-copy">© 2025 Ruth Chiwendu Joseph · Data Analyst · Lagos, Nigeria</p>
+      <div class="footer-links">
+        <a href="mailto:jchiwendu472@gmail.com">Email</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Nav scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  /* ── Hamburger ── */
+  const hamburger = document.getElementById('hamburger');
+  hamburger.addEventListener('click', () => navbar.classList.toggle('open'));
+  document.querySelectorAll('#nav-links a').forEach(a => {
+    a.addEventListener('click', () => navbar.classList.remove('open'));
+  });
+
+  /* ── Scroll reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i * 0.05) + 's';
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  /* ── Skill bars ── */
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        skillObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-category').forEach(c => skillObserver.observe(c));
+
+  /* ── Counter animation ── */
+  function animateCounter(el, end, duration = 1800) {
+    let start = 0, step = end / (duration / 16);
+    const run = () => {
+      start = Math.min(start + step, end);
+      el.textContent = Math.floor(start);
+      if (start < end) requestAnimationFrame(run);
+    };
+    run();
+  }
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCounter(document.getElementById('cnt-tools'), 3);
+      animateCounter(document.getElementById('cnt-projects'), 3);
+      animateCounter(document.getElementById('cnt-years'), 4);
+      heroObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+  heroObserver.observe(document.getElementById('hero'));
+
+  const aboutObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCounter(document.getElementById('cnt-excel'), 85);
+      animateCounter(document.getElementById('cnt-sql'), 70);
+      animateCounter(document.getElementById('cnt-pbi'), 75);
+      animateCounter(document.getElementById('cnt-stat'), 80);
+      aboutObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+  aboutObserver.observe(document.getElementById('about'));
+
+  /* ── Contact form ── */
+  function handleFormSubmit() {
+    const name = document.getElementById('fname').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    if (!name || !email || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    const btn = document.querySelector('.form-btn');
+    btn.textContent = 'Message Sent! ✓';
+    btn.style.background = '#1aaa8a';
+    setTimeout(() => { btn.textContent = 'Send Message ↗'; btn.style.background = ''; }, 3000);
+  }
+
+  /* ── Photo upload ── */
+  document.getElementById('photoTarget').addEventListener('click', () => {
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = 'image/*';
+    input.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const target = document.getElementById('photoTarget');
+        target.innerHTML = `<img src="${ev.target.result}" alt="Ruth Chiwendu Joseph"/>`;
+      };
+      reader.readAsDataURL(file);
+    };
+    input.click();
+  });
+</script>
+</body>
+</html>
